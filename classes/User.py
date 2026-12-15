@@ -162,7 +162,7 @@ class User(BaseModel):
         logger.info(f"Requesting {api_url}...")
 
         try:
-            async with httpx.AsyncClient() as httpx_client:
+            async with httpx.AsyncClient(verify=app_config.verify_ssl) as httpx_client:
                 r = await httpx_client.get(
                     url=api_url,
                     follow_redirects=True
@@ -237,10 +237,10 @@ class User(BaseModel):
         logger.info(f"Requesting {api_url}...")
 
         try:
-            async with httpx.AsyncClient() as httpx_client:
+            async with httpx.AsyncClient(verify=app_config.verify_ssl) as httpx_client:
                 r = await httpx_client.get(
                     url=api_url,
-                    follow_redirects=True
+                    follow_redirects=True,
                 )
                 r.raise_for_status()
         except httpx.HTTPError as e:

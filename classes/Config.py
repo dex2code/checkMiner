@@ -27,6 +27,7 @@ class AppConfig(BaseSettings):
     pool_users: dict[str, PoolUserConfig]
     pool_api: str
     balance_api: str
+    verify_ssl: bool
 
     TG_BOT_TOKEN: SecretStr
     TG_CHAT_ID: SecretStr
